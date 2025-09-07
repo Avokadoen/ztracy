@@ -1,6 +1,9 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
+const impl = @import("impl.zig");
+const stub = @import("stub.zig");
+
 // check for a decl named tracy_enabled in root or build_options
 pub const enabled = blk: {
     var build_enable: ?bool = null;
@@ -16,9 +19,6 @@ pub const enabled = blk: {
 
     break :blk build_enable orelse false;
 };
-
-const stub = @import("stub.zig");
-const impl = @import("impl.zig");
 
 pub const ZoneCtx = if (enabled) impl.ZoneCtx else stub.ZoneCtx;
 
@@ -77,7 +77,7 @@ pub const PlotI = if (enabled) impl.PlotI else stub.PlotI;
 
 pub const AppInfo = if (enabled) impl.AppInfo else stub.AppInfo;
 
-pub const TracyAllocator = if (enabled) impl.AppInfo else stub.AppInfo;
+pub const TracyAllocator = if (enabled) impl.TracyAllocator else stub.TracyAllocator;
 
 test {
     std.testing.refAllDeclsRecursive(@This());
